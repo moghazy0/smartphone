@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Smartphone</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-mobile-alt"></i>
+                <h1>Smartphone </h1>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="ابحث عن هاتف...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div id="search-suggestions" class="search-suggestions"></div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i> <span>الرئيسية</span>
+                </a>
+                <a href="#" class="nav-link" data-page="companies">
+                    <i class="fas fa-building"></i> <span>الشركات</span>
+                </a>
+                <a href="#" class="nav-link" data-page="favorites">
+                    <i class="fas fa-heart"></i> <span>المفضلة</span>
+                    <span class="badge" id="favorites-badge"></span>
+                </a>
+                <a href="#" class="nav-link" data-page="compare">
+                    <i class="fas fa-balance-scale"></i> <span>المقارنة</span>
+                    <span class="badge" id="compare-badge"></span>
+                </a>
+            </nav>
+            
+            <div class="user-section">
+                <div id="user-info" class="user-info hidden">
+                    <span id="user-name"></span>
+                    <button id="logout-btn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <button id="auth-btn" class="auth-btn">
+                    <i class="fas fa-user"></i> <span>تسجيل الدخول</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- الصفحة الرئيسية - الشركات فقط -->
+        <section id="home-page" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h2>  Smartphone</h2>
+                    <p> دليلك لاختيار هاتفك الجديد </p>
+                    <button class="cta-btn" data-page="companies">
+                        <i class="fas fa-building"></i> استعرض الشركات
+                    </button>
+                </div>
+                <div class="hero-animation">
+                    <div class="phone-animation">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-companies">
+                <h3><i class="fas fa-star"></i>بعض الشركات </h3>
+                <div id="featured-companies" class="companies-grid">
+                    <!-- سيتم ملؤها بـ JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة الشركات -->
+        <section id="companies-page" class="page">
+            <h2 class="page-title"><i class="fas fa-building"></i> جميع الشركات</h2>
+            <div id="companies-container" class="companies-container">
+                <!-- سيتم ملؤها بـ JavaScript -->
+            </div>
+        </section>
+
+        <!-- صفحة تفاصيل الشركة -->
+        <section id="company-details-page" class="page">
+            <div class="company-header">
+                <button id="back-to-companies" class="back-btn">
+                    <i class="fas fa-arrow-right"></i> العودة للشركات
+                </button>
+                <h2 id="company-name" class="page-title"></h2>
+            </div>
+            <div id="company-phones" class="phones-grid">
+                <!-- سيتم ملؤها بـ JavaScript -->
+            </div>
+        </section>
+
+        <!-- صفحة تفاصيل الهاتف -->
+        <section id="phone-details-page" class="page">
+            <div class="phone-details-header">
+                <button id="back-to-company" class="back-btn">
+                    <i class="fas fa-arrow-right"></i> العودة
+                </button>
+                <h2 id="phone-details-name" class="page-title"></h2>
+            </div>
+            <div id="phone-details-content" class="phone-details-content">
+                <!-- سيتم ملؤها بـ JavaScript -->
+            </div>
+        </section>
+
+        <!-- صفحة المفضلة -->
+        <section id="favorites-page" class="page">
+            <div class="favorites-header">
+                <h2 class="page-title"><i class="fas fa-heart"></i> هاتفي المفضلة</h2>
+                <button id="clear-favorites" class="action-btn">
+                    <i class="fas fa-trash"></i> مسح الكل
+                </button>
+            </div>
+            <div id="favorites-container" class="favorites-container">
+                <!-- سيتم ملؤها بـ JavaScript -->
+            </div>
+        </section>
+
+        <!-- صفحة المقارنة -->
+        <section id="compare-page" class="page">
+            <div class="compare-header">
+                <h2 class="page-title"><i class="fas fa-balance-scale"></i> مقارنة الهواتف</h2>
+                <div class="compare-actions">
+                    <button id="download-comparison" class="action-btn">
+                        <i class="fas fa-download"></i> تحميل المقارنة
+                    </button>
+                    <button id="clear-comparison" class="action-btn">
+                        <i class="fas fa-trash"></i> مسح الكل
+                    </button>
+                </div>
+            </div>
+            
+            <div class="compare-search-section">
+                <div class="search-to-compare">
+                    <input type="text" id="compare-search" placeholder="ابحث عن هاتف لإضافته للمقارنة...">
+                    <div id="compare-suggestions" class="compare-suggestions"></div>
+                </div>
+            </div>
+            
+            <div id="compare-container" class="compare-container">
+                <!-- سيتم ملؤها بـ JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- الشريط السفلي -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-mobile-alt"></i> Smartphone </h3>
+                    <p>دليلك لشراء هاتفك الجديد </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-link"></i> روابط سريعة</h3>
+                    <div class="footer-links">
+                        <a href="#" data-page="home"><i class="fas fa-home"></i> الرئيسية</a>
+                        <a href="#" data-page="companies"><i class="fas fa-building"></i> الشركات</a>
+                        <a href="#" data-page="favorites"><i class="fas fa-heart"></i> المفضلة</a>
+                        <a href="#" data-page="compare"><i class="fas fa-balance-scale"></i> المقارنة</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-phone"></i> اتصل بنا</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> 01067623668</p>
+                        <p><i class="fas fa-envelope"></i> moghazyhishamhamdy@.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> اسيوط، مصر</p>
+                    </div>
+                </div>
+                
+               
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; Smartphone 2025</p>
+        </div>
+    </footer><div class="footer-section">
+    <h3><i class="fas fa-share-alt"></i> تابعنا</h3>
+    <div class="social-links">
+        <a href="https://www.facebook.com/share/1CrByLSjx4/" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://twitter.com/اسم-الحساب-خاصتك" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com/اسم-الحساب-خاصتك/" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/+201067623668" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <!-- يمكنك إضافة المزيد من المنصات -->
+        <a href="https://www.linkedin.com/in/اسم-الحساب-خاصتك" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://www.youtube.com/c/اسم-القناة-خاصتك" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://t.me/اسم-القناة-خاصتك" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-telegram"></i>
+        </a>
+    </div>
+</div>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تسجيل الدخول / إنشاء حساب</h3>
+                <button id="close-auth-modal" class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="auth-form">
+                    <div class="tabs">
+                        <button type="button" class="tab-btn active" data-tab="login">تسجيل الدخول</button>
+                        <button type="button" class="tab-btn" data-tab="register">إنشاء حساب</button>
+                    </div>
+                    
+                    <div id="login-tab" class="tab-content active">
+                        <div class="form-group">
+                            <label for="login-email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="button" class="submit-btn login-btn">تسجيل الدخول</button>
+                    </div>
+                    
+                    <div id="register-tab" class="tab-content">
+                        <div class="form-group">
+                            <label for="register-name"><i class="fas fa-user"></i> الاسم الكامل</label>
+                            <input type="text" id="register-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone"><i class="fas fa-phone"></i> رقم الهاتف</label>
+                            <input type="tel" id="register-phone" placeholder="01XXXXXXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                            <input type="password" id="register-password" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password"><i class="fas fa-lock"></i> تأكيد كلمة المرور</label>
+                            <input type="password" id="confirm-password" required minlength="6">
+                        </div>
+                        <button type="button" class="submit-btn register-btn">إنشاء حساب</button>
+                    </div>
+                </form>
+                <p class="auth-note">ملاحظة: يمكنك استخدام المفضلة والمقارنة فقط بعد تسجيل الدخول</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسائل التنبيه -->
+    <div id="notification" class="notification hidden"></div>
+
+    <script src="phone.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
